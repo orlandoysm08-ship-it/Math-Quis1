@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Math Quest</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #game {
+            border: 2px solid black;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+        }
+        input {
+            padding: 5px;
+        }
+        button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Math Quest: Petualangan Angka</h1>
+
+<div id="game">
+    <p id="level">Level: 1</p>
+    <p id="score">Poin: 0</p>
+    <p id="question">Klik mulai</p>
+    <input type="number" id="answer">
+    <br><br>
+    <button onclick="checkAnswer()">Jawab</button>
+    <button onclick="startGame()">Mulai</button>
+</div>
+
+<script>
+let level = 1;
+let score = 0;
+let correctAnswer = 0;
+
+function startGame() {
+    level = 1;
+    score = 0;
+    document.getElementById("level").innerText = "Level: " + level;
+    document.getElementById("score").innerText = "Poin: " + score;
+    generateQuestion();
+}
+
+function generateQuestion() {
+    let a = Math.floor(Math.random() * 10) + 1;
+    let b = Math.floor(Math.random() * 10) + 1;
+
+    if (level == 1) {
+        correctAnswer = a + b;
+        document.getElementById("question").innerText = a + " + " + b + " = ?";
+    } 
+    else if (level == 2) {
+        correctAnswer = a * b;
+        document.getElementById("question").innerText = a + " × " + b + " = ?";
+    }
+    else {
+        correctAnswer = a - b;
+        document.getElementById("question").innerText = a + " - " + b + " = ?";
+    }
+}
+
+function checkAnswer() {
+    let userAnswer = document.getElementById("answer").value;
+
+    if (userAnswer == correctAnswer) {
+        score += 10;
+        alert("Benar! +10 poin");
+    } else {
+        score -= 5;
+        alert("Salah! -5 poin");
+    }
+
+    if (score >= 50) {
+        level++;
+        score = 0;
+        alert("Naik Level!");
+    }
+
+    if (level > 3) {
+        alert("Kamu mendapat badge: MASTER MATEMATIKA 🏆");
+        startGame();
+        return;
+    }
+
+    document.getElementById("level").innerText = "Level: " + level;
+    document.getElementById("score").innerText = "Poin: " + score;
+    document.getElementById("answer").value = "";
+    generateQuestion();
+}
+</script>
+
+</body>
+</html>S
